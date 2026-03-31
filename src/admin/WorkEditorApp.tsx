@@ -525,6 +525,8 @@ export default function WorkEditorApp() {
     );
   }
 
+  const isAdmin = user?.email === 'jurajzacek13@gmail.com';
+
   if (!user) {
     return (
       <div className="flex items-center justify-center h-screen bg-neutral-50 p-6">
@@ -548,6 +550,31 @@ export default function WorkEditorApp() {
             Sign in with Google
           </button>
         </motion.div>
+      </div>
+    );
+  }
+
+  if (!isAdmin) {
+    return (
+      <div className="flex items-center justify-center h-screen bg-neutral-50 p-6">
+        <div className="max-w-md w-full bg-white p-8 rounded-3xl shadow-xl border border-neutral-200 text-center space-y-6">
+          <div className="w-16 h-16 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center mx-auto">
+            <AlertCircle size={32} />
+          </div>
+          <div className="space-y-2">
+            <h1 className="text-2xl font-bold tracking-tight">Unauthorized Access</h1>
+            <p className="text-neutral-500">
+              You are logged in as <span className="font-bold text-black">{user.email}</span>, but this editor is restricted to <span className="font-bold text-black">jurajzacek13@gmail.com</span>.
+            </p>
+          </div>
+          <button 
+            onClick={logout}
+            className="flex items-center justify-center gap-3 w-full p-4 bg-neutral-100 text-black rounded-2xl font-bold hover:bg-neutral-200 transition-all"
+          >
+            <LogOut size={20} />
+            Sign out and switch account
+          </button>
+        </div>
       </div>
     );
   }
@@ -706,6 +733,10 @@ export default function WorkEditorApp() {
             <div className="h-4 w-[1px] bg-neutral-200" />
 
             <div className="flex items-center gap-3">
+              <div className="hidden md:flex flex-col items-end">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">Logged in as</span>
+                <span className="text-xs font-medium text-neutral-600">{user.email}</span>
+              </div>
               <button 
                 onClick={logout}
                 className="p-2 text-neutral-400 hover:text-red-500 transition-colors"
