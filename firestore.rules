@@ -1,18 +1,74 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: projects
+    // Document ID: projectId
+    // Fields:
+    //   - id: string (required)
+    //   - slug: string (required)
+    //   - title: string (required)
+    //   - status: string (required, enum: draft, published, archived)
+    //   - visible: boolean (required)
+    //   - featured: boolean (required)
+    //   - sortOrder: number (required)
+    //   [Other fields: subtitle, client, year, category, tags, shortDescription, longDescription, credits, ctaLabel, poster, cover, gallery, additionalAssets, accentColor, createdAt, updatedAt]
+    //
+    // Collection: settings
+    // Document ID: settingId (usually 'main')
+    // Fields:
+    //   - theme: object (required)
+    //   - site: object (required)
+    //   - sections: object (required)
+    //
+    // Collection: arItems
+    // Document ID: arItemId
+    // Fields:
+    //   - id: string (required)
+    //   - title: string (required)
+    //   - description: string (required)
+    //   - thumbnail: string (required)
+    //   - modelUrl: string (required)
+    //   - visible: boolean (required)
+    //   - sortOrder: number (required)
+    //   [Other fields: category]
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
     function isAuthenticated() {
       return request.auth != null;
     }
 
     function isAdmin() {
       return isAuthenticated() && 
-        (request.auth.token.email == "jurajzacek13@gmail.com");
+        request.auth.token.email == "jurajzacek13@gmail.com" &&
+        request.auth.token.email_verified == true;
     }
+    // ===============================================================
 
     match /projects/{projectId} {
       allow read: if isAuthenticated();
       allow write: if isAdmin();
+    }
+
+    match /settings/{settingId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    match /arItems/{arItemId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    match /test/connection {
+      allow read: if true;
     }
 
     match /{document=**} {

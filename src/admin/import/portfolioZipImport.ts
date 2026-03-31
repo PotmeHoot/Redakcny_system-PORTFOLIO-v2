@@ -4,13 +4,142 @@
  */
 
 import JSZip from 'jszip';
-import { EditableContent, Project, MediaItem } from '../../types/portfolio';
+import { 
+  EditableContent, 
+  Project, 
+  MediaItem, 
+  LegacyEditableContent,
+  PortfolioTheme,
+  SiteSettings,
+  SiteNavigation,
+  SiteFooter,
+  SiteError,
+  PortfolioSections,
+  PortfolioCollections
+} from '../../types/portfolio';
 
 export interface ZipImportResult {
   success: boolean;
   data?: EditableContent;
   error?: string;
 }
+
+/**
+ * Default values for a new portfolio document
+ */
+export const createDefaultPortfolio = (name: string = 'Portfolio User', contactEmail: string = ''): EditableContent => ({
+  theme: {
+    primaryColor: '#000000',
+    backgroundColor: '#ffffff',
+    textColor: '#000000',
+    darkMode: false
+  },
+  site: {
+    settings: {
+      title: name,
+      description: 'My Portfolio',
+      contactEmail: contactEmail,
+      socials: []
+    },
+    navigation: {
+      items: [
+        { label: 'Work', path: '#portfolio' },
+        { label: 'About', path: '#about' },
+        { label: 'Contact', path: '#contact' }
+      ]
+    },
+    footer: {
+      text: `© ${new Date().getFullYear()} ${name}`,
+      links: [],
+      copyright: `© ${new Date().getFullYear()} ${name}. All rights reserved.`
+    },
+    error: {
+      title: '404',
+      message: 'Page not found',
+      buttonLabel: 'Go Home'
+    }
+  },
+  sections: {
+    hero: {
+      title: `Hi, I'm ${name}`,
+      subtitle: 'Creative Developer & Designer'
+    },
+    showreel: {
+      title: 'Showreel',
+      videoUrl: ''
+    },
+    portfolio: {
+      title: 'Selected Work',
+      filterEnabled: true
+    },
+    arShowcase: {
+      title: 'AR Experience'
+    },
+    services: {
+      title: 'Services',
+      items: []
+    },
+    collaboration: {
+      title: 'Trusted By',
+      logos: []
+    },
+    contact: {
+      title: 'Get in Touch',
+      description: 'Have a project in mind? Let\'s talk.',
+      contactEmail: contactEmail,
+      formEnabled: true
+    },
+    about: {
+      title: 'About Me',
+      content: 'I am a creative professional with a passion for building beautiful and functional experiences.'
+    },
+    pricing: {
+      title: 'Pricing',
+      plans: []
+    }
+  },
+  collections: {
+    projects: [],
+    arItems: []
+  }
+});
+
+/**
+ * Transforms legacy content into the new full portfolio structure
+ */
+export const transformLegacyToFull = (legacy: LegacyEditableContent): EditableContent => {
+  const base = createDefaultPortfolio(legacy.config.name, legacy.config.email);
+  
+  return {
+    ...base,
+    site: {
+      ...base.site,
+      settings: {
+        ...base.site.settings,
+        title: legacy.config.name,
+        description: legacy.config.description,
+        contactEmail: legacy.config.email,
+        socials: legacy.config.socials
+      }
+    },
+    sections: {
+      ...base.sections,
+      hero: {
+        ...base.sections.hero,
+        title: `Hi, I'm ${legacy.config.name}`,
+        subtitle: legacy.config.description
+      },
+      contact: {
+        ...base.sections.contact,
+        contactEmail: legacy.config.email
+      }
+    },
+    collections: {
+      ...base.collections,
+      projects: legacy.projects
+    }
+  };
+};
 
 /**
  * Finds a file in the ZIP archive that ends with the given suffix.
@@ -72,9 +201,9 @@ const mapLegacyProject = (legacy: any): Project => {
  * Validates the imported content structure.
  */
 const validateContent = (data: any): string | null => {
-  if (!data.config) return 'Missing configuration data (config.json).';
-  if (!data.projects || !Array.isArray(data.projects)) return 'Missing or invalid projects data (projects.json).';
-  return null;
+  if (data.theme && data.site && data.sections && data.collections) return null;
+  if (data.config && data.projects) return null; // Legacy valid
+  return 'Invalid portfolio data structure.';
 };
 
 export const importPortfolioZip = async (file: File): Promise<ZipImportResult> => {
@@ -89,11 +218,15 @@ export const importPortfolioZip = async (file: File): Promise<ZipImportResult> =
         const content = await combinedFile.async('string');
         const data = JSON.parse(content);
         
-        // Simple check if it's already in the new format
-        if (data.projects && Array.isArray(data.projects) && data.config) {
+        // Check if it's already in the new format
+        if (data.theme && data.site && data.sections && data.collections) {
           return { success: true, data };
         }
-        // If not, we fall through to legacy parsing
+        
+        // Check if it's in legacy format
+        if (data.projects && Array.isArray(data.projects) && data.config) {
+          return { success: true, data: transformLegacyToFull(data) };
+        }
       } catch (e) {
         console.warn('Failed to parse editable-content.json, falling back to legacy files.');
       }
@@ -131,7 +264,7 @@ export const importPortfolioZip = async (file: File): Promise<ZipImportResult> =
     // Map legacy projects to internal format
     const projects = rawProjects.map(mapLegacyProject);
 
-    const data: EditableContent = {
+    const legacyData: LegacyEditableContent = {
       config: {
         name: config.name || 'Portfolio User',
         description: config.description || '',
@@ -141,12 +274,7 @@ export const importPortfolioZip = async (file: File): Promise<ZipImportResult> =
       projects
     };
 
-    const validationError = validateContent(data);
-    if (validationError) {
-      return { success: false, error: validationError };
-    }
-
-    return { success: true, data };
+    return { success: true, data: transformLegacyToFull(legacyData) };
   } catch (error) {
     console.error('ZIP Import Error:', error);
     return { success: false, error: `Failed to process ZIP file: ${error instanceof Error ? error.message : 'Unknown error'}` };

@@ -119,7 +119,10 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack })
           )}
           
           {project.ctaLabel && (
-            <button className="w-full flex items-center justify-center gap-2 py-4 bg-black text-white rounded-2xl font-bold hover:bg-neutral-800 transition-all active:scale-[0.98] shadow-lg shadow-black/10">
+            <button 
+              style={{ backgroundColor: project.accentColor || 'black' }}
+              className="w-full flex items-center justify-center gap-2 py-4 text-white rounded-2xl font-bold hover:opacity-90 transition-all active:scale-[0.98] shadow-lg shadow-black/10"
+            >
               {project.ctaLabel}
               <ExternalLink size={18} />
             </button>

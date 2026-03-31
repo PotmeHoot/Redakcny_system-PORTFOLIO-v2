@@ -47,12 +47,47 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "slug", "title", "category", "shortDescription", "longDescription", "poster", "gallery", "featured", "visible", "status", "sortOrder"]
+    },
+    "PortfolioSettings": {
+      "title": "Portfolio Settings",
+      "description": "Site-wide settings including theme, site info, and section content.",
+      "type": "object",
+      "properties": {
+        "theme": { "type": "object" },
+        "site": { "type": "object" },
+        "sections": { "type": "object" }
+      },
+      "required": ["theme", "site", "sections"]
+    },
+    "ARItem": {
+      "title": "AR Item",
+      "description": "An augmented reality model item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "modelUrl": { "type": "string" },
+        "category": { "type": "string" },
+        "visible": { "type": "boolean" },
+        "sortOrder": { "type": "number" }
+      },
+      "required": ["id", "title", "description", "thumbnail", "modelUrl", "visible", "sortOrder"]
     }
   },
   "firestore": {
     "projects": {
       "schema": "Project",
       "description": "Collection of portfolio projects"
+    },
+    "settings": {
+      "schema": "PortfolioSettings",
+      "description": "Site-wide configuration documents"
+    },
+    "arItems": {
+      "schema": "ARItem",
+      "description": "Collection of AR experience items"
     }
   }
 }
