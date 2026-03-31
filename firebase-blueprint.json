@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "MediaItem": {
+      "title": "Media Item",
+      "description": "A media asset (image or video) within a project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["image", "video"] },
+        "url": { "type": "string" },
+        "storagePath": { "type": "string" },
+        "caption": { "type": "string" },
+        "poster": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "type", "url"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A portfolio project document",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "slug": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "client": { "type": "string" },
+        "year": { "type": "string" },
+        "category": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "shortDescription": { "type": "string" },
+        "longDescription": { "type": "string" },
+        "credits": { "type": "string" },
+        "ctaLabel": { "type": "string" },
+        "poster": { "type": "string" },
+        "posterStoragePath": { "type": "string" },
+        "cover": { "type": "string" },
+        "coverStoragePath": { "type": "string" },
+        "gallery": { "type": "array", "items": { "$ref": "MediaItem" } },
+        "additionalAssets": { "type": "array", "items": { "$ref": "MediaItem" } },
+        "featured": { "type": "boolean" },
+        "visible": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "sortOrder": { "type": "number" },
+        "accentColor": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "title", "category", "shortDescription", "longDescription", "poster", "gallery", "featured", "visible", "status", "sortOrder"]
+    }
+  },
+  "firestore": {
+    "projects": {
+      "schema": "Project",
+      "description": "Collection of portfolio projects"
+    }
+  }
+}
