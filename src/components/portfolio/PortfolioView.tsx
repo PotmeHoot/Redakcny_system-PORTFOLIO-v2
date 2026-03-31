@@ -30,9 +30,14 @@ import {
 interface PortfolioViewProps {
   data: EditableContent;
   previewMode?: 'draft' | 'published';
+  isEmbedded?: boolean;
 }
 
-export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode = 'draft' }) => {
+export const PortfolioView: React.FC<PortfolioViewProps> = ({ 
+  data, 
+  previewMode = 'draft',
+  isEmbedded = false 
+}) => {
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [filter, setFilter] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -96,7 +101,10 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode 
       <div className="bg-[var(--bg)] text-[var(--text)] font-[family-name:var(--font-family)] min-h-screen">
         
         {/* Navigation */}
-        <nav className="fixed top-0 inset-x-0 z-50 bg-[var(--bg)]/80 backdrop-blur-md border-b border-[var(--border)]">
+        <nav className={cn(
+          "inset-x-0 z-50 bg-[var(--bg)]/80 backdrop-blur-md border-b border-[var(--border)]",
+          isEmbedded ? "sticky top-0" : "fixed top-0"
+        )}>
           <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <div className="flex items-center gap-4">
               {site.navigation.logo ? (
@@ -164,18 +172,20 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode 
 
         <AnimatePresence mode="wait">
           {activeProject ? (
-            <ProjectDetail 
-              key="detail"
-              project={activeProject} 
-              onBack={() => setActiveProjectId(null)} 
-            />
+            <div className={cn(isEmbedded ? "pt-0" : "pt-20")}>
+              <ProjectDetail 
+                key="detail"
+                project={activeProject} 
+                onBack={() => setActiveProjectId(null)} 
+              />
+            </div>
           ) : (
             <motion.div 
               key="grid"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="pt-20"
+              className={cn(isEmbedded ? "pt-0" : "pt-20")}
             >
               {/* Hero Section */}
               <section className="relative min-h-[90vh] flex items-center overflow-hidden">
