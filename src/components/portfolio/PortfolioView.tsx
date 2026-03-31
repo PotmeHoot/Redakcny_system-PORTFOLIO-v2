@@ -108,7 +108,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode 
 
             {/* Desktop Nav */}
             <div className="hidden md:flex items-center gap-8">
-              {site.navigation.items.map((item, idx) => (
+              {(site.navigation.items || []).map((item, idx) => (
                 <a 
                   key={idx} 
                   href={item.path}
@@ -146,7 +146,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode 
                 className="md:hidden bg-[var(--bg)] border-b border-[var(--border)] overflow-hidden"
               >
                 <div className="px-6 py-8 flex flex-col gap-6">
-                  {site.navigation.items.map((item, idx) => (
+                  {(site.navigation.items || []).map((item, idx) => (
                     <a 
                       key={idx} 
                       href={item.path}
@@ -236,14 +236,14 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode 
                       )}
                     </motion.div>
 
-                    {sections.hero.stats && sections.hero.stats.length > 0 && (
+                    {(sections.hero.stats || []).length > 0 && (
                       <motion.div 
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.4 }}
                         className="grid grid-cols-2 md:grid-cols-4 gap-12 pt-12 border-t border-[var(--border)]"
                       >
-                        {sections.hero.stats.map((stat, idx) => (
+                        {(sections.hero.stats || []).map((stat, idx) => (
                           <div key={idx} className="space-y-1">
                             <div className="text-3xl font-black">{stat.value}</div>
                             <div className="text-[10px] font-bold uppercase tracking-widest opacity-40">{stat.label}</div>
@@ -302,9 +302,9 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode 
                       )}
                     </div>
 
-                    {sections.showreel.highlights && sections.showreel.highlights.length > 0 && (
+                    {(sections.showreel.highlights || []).length > 0 && (
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {sections.showreel.highlights.map((h, idx) => (
+                        {(sections.showreel.highlights || []).map((h, idx) => (
                           <div key={idx} className="p-8 bg-[var(--bg)] rounded-3xl border border-[var(--border)] space-y-4">
                             <div className="w-10 h-10 rounded-xl bg-[var(--surface)] flex items-center justify-center text-[var(--accent)]">
                               <Play size={20} fill="currentColor" />
@@ -457,7 +457,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode 
               )}
 
               {/* Services Section */}
-              {sections.services.items.length > 0 && (
+              {(sections.services.items || []).length > 0 && (
                 <section id="services" className="py-32 border-t border-[var(--border)]">
                   <div className="max-w-7xl mx-auto px-6 space-y-24">
                     <div className="max-w-3xl space-y-6">
@@ -467,7 +467,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode 
                       <h2 className="text-5xl lg:text-7xl font-black tracking-tighter uppercase">{sections.services.title}</h2>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                      {sections.services.items.map((service, idx) => (
+                      {(sections.services.items || []).map((service, idx) => (
                         <div key={idx} className="p-10 bg-[var(--surface)] rounded-[2.5rem] space-y-6 border border-[var(--border)] hover:border-[var(--accent)] transition-all group">
                           <div className="w-14 h-14 rounded-2xl bg-[var(--bg)] border border-[var(--border)] flex items-center justify-center group-hover:scale-110 transition-transform">
                             {service.icon ? (
@@ -524,7 +524,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode 
               </section>
 
               {/* Pricing Section */}
-              {sections.pricing.plans && sections.pricing.plans.length > 0 && (
+              {(sections.pricing.plans || []).length > 0 && (
                 <section id="pricing" className="py-32">
                   <div className="max-w-7xl mx-auto px-6 space-y-24">
                     <div className="text-center space-y-6 max-w-3xl mx-auto">
@@ -534,7 +534,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode 
                       <h2 className="text-5xl lg:text-7xl font-black tracking-tighter uppercase">{sections.pricing.title}</h2>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                      {sections.pricing.plans.map((plan, idx) => (
+                      {(sections.pricing.plans || []).map((plan, idx) => (
                         <div 
                           key={idx} 
                           className={cn(
@@ -549,7 +549,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode 
                             <div className="text-5xl font-black">{plan.price}</div>
                           </div>
                           <ul className="space-y-4 flex-1">
-                            {plan.features.map((feature, fidx) => (
+                            {(plan.features || []).map((feature, fidx) => (
                               <li key={fidx} className="flex items-center gap-3 text-sm font-medium">
                                 <div className={cn("w-5 h-5 rounded-full flex items-center justify-center", plan.featured ? "bg-white/10" : "bg-black/5")}>
                                   <Check size={12} />
@@ -572,7 +572,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode 
               )}
 
               {/* Collaboration Section */}
-              {sections.collaboration.logos && sections.collaboration.logos.length > 0 && (
+              {(sections.collaboration.logos || []).length > 0 && (
                 <section className="py-32 bg-[var(--surface)] border-y border-[var(--border)]">
                   <div className="max-w-7xl mx-auto px-6 space-y-16">
                     <div className="text-center space-y-4">
@@ -582,7 +582,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode 
                       <h2 className="text-2xl font-bold uppercase tracking-tighter">{sections.collaboration.title}</h2>
                     </div>
                     <div className="flex flex-wrap items-center justify-center gap-12 lg:gap-24 opacity-40 grayscale hover:grayscale-0 transition-all">
-                      {sections.collaboration.logos.map((logo, idx) => (
+                      {(sections.collaboration.logos || []).map((logo, idx) => (
                         <img key={idx} src={logo} alt="Partner" className="h-8 w-auto object-contain" referrerPolicy="no-referrer" />
                       ))}
                     </div>
@@ -642,7 +642,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode 
                     <div className="space-y-8">
                       <h4 className="text-xs font-bold uppercase tracking-widest opacity-40">Navigation</h4>
                       <div className="flex flex-col gap-4">
-                        {site.footer.links.map((link, idx) => (
+                        {(site.footer.links || []).map((link, idx) => (
                           <a 
                             key={idx} 
                             href={link.path}
@@ -658,7 +658,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({ data, previewMode 
                     <div className="space-y-8">
                       <h4 className="text-xs font-bold uppercase tracking-widest opacity-40">Social</h4>
                       <div className="flex flex-col gap-4">
-                        {site.settings.socials.map(social => (
+                        {(site.settings.socials || []).map(social => (
                           <a 
                             key={social.platform}
                             href={social.url} 

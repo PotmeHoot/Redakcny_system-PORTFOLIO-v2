@@ -1505,7 +1505,7 @@ export default function WorkEditorApp() {
                           </div>
                           
                           <div className="grid grid-cols-2 gap-4">
-                            {activeProject.gallery.map((item, idx) => (
+                            {(activeProject.gallery || []).map((item, idx) => (
                               <div key={item.id} className="relative group aspect-video rounded-xl overflow-hidden bg-neutral-100 border border-neutral-200">
                                 <img src={item.url} alt={item.caption} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
                                 <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity p-4 flex flex-col justify-between">
@@ -1520,7 +1520,7 @@ export default function WorkEditorApp() {
                                     </label>
                                     <button 
                                       onClick={() => {
-                                        const newGallery = activeProject.gallery.filter(g => g.id !== item.id);
+                                        const newGallery = (activeProject.gallery || []).filter(g => g.id !== item.id);
                                         updateProject(activeProject.id, { gallery: newGallery });
                                       }}
                                       className="p-2 bg-white/10 hover:bg-red-500/20 rounded-lg text-white transition-colors"
@@ -1532,7 +1532,7 @@ export default function WorkEditorApp() {
                                     type="text"
                                     value={item.caption}
                                     onChange={(e) => {
-                                      const newGallery = activeProject.gallery.map(g => g.id === item.id ? { ...g, caption: e.target.value } : g);
+                                      const newGallery = (activeProject.gallery || []).map(g => g.id === item.id ? { ...g, caption: e.target.value } : g);
                                       updateProject(activeProject.id, { gallery: newGallery });
                                     }}
                                     placeholder="Caption..."
@@ -2081,7 +2081,7 @@ export default function WorkEditorApp() {
                             <h3 className="text-lg font-bold">Service Items</h3>
                             <button 
                               onClick={() => {
-                                const newItems = [...data.sections.services.items, { title: 'New Service', description: 'Description of the service' }];
+                                const newItems = [...(data.sections.services.items || []), { title: 'New Service', description: 'Description of the service' }];
                                 updateSettings({ sections: { ...data.sections, services: { ...data.sections.services, items: newItems } } });
                               }}
                               className="flex items-center gap-1 text-xs font-bold text-black hover:underline"
@@ -2092,11 +2092,11 @@ export default function WorkEditorApp() {
                           </div>
                           
                           <div className="space-y-4">
-                            {data.sections.services.items.map((service, idx) => (
+                            {(data.sections.services.items || []).map((service, idx) => (
                               <div key={idx} className="p-6 bg-neutral-50 rounded-2xl border border-neutral-200 space-y-4 relative group">
                                 <button 
                                   onClick={() => {
-                                    const newItems = data.sections.services.items.filter((_, i) => i !== idx);
+                                    const newItems = (data.sections.services.items || []).filter((_, i) => i !== idx);
                                     updateSettings({ sections: { ...data.sections, services: { ...data.sections.services, items: newItems } } });
                                   }}
                                   className="absolute top-4 right-4 p-2 text-neutral-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -2109,7 +2109,7 @@ export default function WorkEditorApp() {
                                     type="text" 
                                     value={service.title}
                                     onChange={(e) => {
-                                      const newItems = [...data.sections.services.items];
+                                      const newItems = [...(data.sections.services.items || [])];
                                       newItems[idx] = { ...service, title: e.target.value };
                                       updateSettings({ sections: { ...data.sections, services: { ...data.sections.services, items: newItems } } });
                                     }}
@@ -2121,7 +2121,7 @@ export default function WorkEditorApp() {
                                   <textarea 
                                     value={service.description}
                                     onChange={(e) => {
-                                      const newItems = [...data.sections.services.items];
+                                      const newItems = [...(data.sections.services.items || [])];
                                       newItems[idx] = { ...service, description: e.target.value };
                                       updateSettings({ sections: { ...data.sections, services: { ...data.sections.services, items: newItems } } });
                                     }}
@@ -2551,7 +2551,7 @@ export default function WorkEditorApp() {
                             <h3 className="text-lg font-bold">Navigation Links</h3>
                             <button 
                               onClick={() => {
-                                const newItems = [...data.site.navigation.items, { label: 'New Link', path: '/' }];
+                                const newItems = [...(data.site.navigation.items || []), { label: 'New Link', path: '/' }];
                                 updateSettings({ site: { ...data.site, navigation: { ...data.site.navigation, items: newItems } } });
                               }}
                               className="flex items-center gap-1 text-xs font-bold text-black hover:underline"
@@ -2561,11 +2561,11 @@ export default function WorkEditorApp() {
                             </button>
                           </div>
                           <div className="space-y-3">
-                            {data.site.navigation.items.map((item, idx) => (
+                            {(data.site.navigation.items || []).map((item, idx) => (
                               <div key={idx} className="flex gap-4 items-end p-4 bg-neutral-50 rounded-2xl border border-neutral-200 relative group">
                                 <button 
                                   onClick={() => {
-                                    const newItems = data.site.navigation.items.filter((_, i) => i !== idx);
+                                    const newItems = (data.site.navigation.items || []).filter((_, i) => i !== idx);
                                     updateSettings({ site: { ...data.site, navigation: { ...data.site.navigation, items: newItems } } });
                                   }}
                                   className="absolute top-2 right-2 p-1.5 text-neutral-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -2578,7 +2578,7 @@ export default function WorkEditorApp() {
                                     type="text" 
                                     value={item.label}
                                     onChange={(e) => {
-                                      const newItems = [...data.site.navigation.items];
+                                      const newItems = [...(data.site.navigation.items || [])];
                                       newItems[idx] = { ...item, label: e.target.value };
                                       updateSettings({ site: { ...data.site, navigation: { ...data.site.navigation, items: newItems } } });
                                     }}
@@ -2591,7 +2591,7 @@ export default function WorkEditorApp() {
                                     type="text" 
                                     value={item.path}
                                     onChange={(e) => {
-                                      const newItems = [...data.site.navigation.items];
+                                      const newItems = [...(data.site.navigation.items || [])];
                                       newItems[idx] = { ...item, path: e.target.value };
                                       updateSettings({ site: { ...data.site, navigation: { ...data.site.navigation, items: newItems } } });
                                     }}
@@ -2603,7 +2603,7 @@ export default function WorkEditorApp() {
                                     type="checkbox" 
                                     checked={item.external}
                                     onChange={(e) => {
-                                      const newItems = [...data.site.navigation.items];
+                                      const newItems = [...(data.site.navigation.items || [])];
                                       newItems[idx] = { ...item, external: e.target.checked };
                                       updateSettings({ site: { ...data.site, navigation: { ...data.site.navigation, items: newItems } } });
                                     }}
@@ -2676,7 +2676,7 @@ export default function WorkEditorApp() {
                               <div key={idx} className="p-4 bg-neutral-50 rounded-2xl border border-neutral-200 space-y-3 relative group">
                                 <button 
                                   onClick={() => {
-                                    const newLinks = data.site.footer.links.filter((_, i) => i !== idx);
+                                    const newLinks = (data.site.footer.links || []).filter((_, i) => i !== idx);
                                     updateSettings({ site: { ...data.site, footer: { ...data.site.footer, links: newLinks } } });
                                   }}
                                   className="absolute top-2 right-2 p-1.5 text-neutral-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -2689,7 +2689,7 @@ export default function WorkEditorApp() {
                                     type="text" 
                                     value={link.label}
                                     onChange={(e) => {
-                                      const newLinks = [...data.site.footer.links];
+                                      const newLinks = [...(data.site.footer.links || [])];
                                       newLinks[idx] = { ...link, label: e.target.value };
                                       updateSettings({ site: { ...data.site, footer: { ...data.site.footer, links: newLinks } } });
                                     }}
@@ -2702,7 +2702,7 @@ export default function WorkEditorApp() {
                                     type="text" 
                                     value={link.path}
                                     onChange={(e) => {
-                                      const newLinks = [...data.site.footer.links];
+                                      const newLinks = [...(data.site.footer.links || [])];
                                       newLinks[idx] = { ...link, path: e.target.value };
                                       updateSettings({ site: { ...data.site, footer: { ...data.site.footer, links: newLinks } } });
                                     }}
@@ -2714,7 +2714,7 @@ export default function WorkEditorApp() {
                                     type="checkbox" 
                                     checked={link.external}
                                     onChange={(e) => {
-                                      const newLinks = [...data.site.footer.links];
+                                      const newLinks = [...(data.site.footer.links || [])];
                                       newLinks[idx] = { ...link, external: e.target.checked };
                                       updateSettings({ site: { ...data.site, footer: { ...data.site.footer, links: newLinks } } });
                                     }}
@@ -2808,7 +2808,7 @@ export default function WorkEditorApp() {
                             <h3 className="text-lg font-bold">Social Links</h3>
                             <button 
                               onClick={() => {
-                                const newSocials = [...data.site.settings.socials, { platform: 'New Platform', url: 'https://' }];
+                                const newSocials = [...(data.site.settings.socials || []), { platform: 'New Platform', url: 'https://' }];
                                 updateSettings({ site: { ...data.site, settings: { ...data.site.settings, socials: newSocials } } });
                               }}
                               className="flex items-center gap-1 text-xs font-bold text-black hover:underline"
@@ -2818,11 +2818,11 @@ export default function WorkEditorApp() {
                             </button>
                           </div>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {data.site.settings.socials.map((social, idx) => (
+                            {(data.site.settings.socials || []).map((social, idx) => (
                               <div key={idx} className="p-4 bg-neutral-50 rounded-2xl border border-neutral-200 space-y-3 relative group">
                                 <button 
                                   onClick={() => {
-                                    const newSocials = data.site.settings.socials.filter((_, i) => i !== idx);
+                                    const newSocials = (data.site.settings.socials || []).filter((_, i) => i !== idx);
                                     updateSettings({ site: { ...data.site, settings: { ...data.site.settings, socials: newSocials } } });
                                   }}
                                   className="absolute top-2 right-2 p-1.5 text-neutral-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -2835,7 +2835,7 @@ export default function WorkEditorApp() {
                                     type="text" 
                                     value={social.platform}
                                     onChange={(e) => {
-                                      const newSocials = [...data.site.settings.socials];
+                                      const newSocials = [...(data.site.settings.socials || [])];
                                       newSocials[idx] = { ...social, platform: e.target.value };
                                       updateSettings({ site: { ...data.site, settings: { ...data.site.settings, socials: newSocials } } });
                                     }}
@@ -2848,7 +2848,7 @@ export default function WorkEditorApp() {
                                     type="text" 
                                     value={social.url}
                                     onChange={(e) => {
-                                      const newSocials = [...data.site.settings.socials];
+                                      const newSocials = [...(data.site.settings.socials || [])];
                                       newSocials[idx] = { ...social, url: e.target.value };
                                       updateSettings({ site: { ...data.site, settings: { ...data.site.settings, socials: newSocials } } });
                                     }}

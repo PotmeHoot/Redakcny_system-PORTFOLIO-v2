@@ -72,7 +72,7 @@ export interface SiteSettings {
   favicon?: string;
   ogImage?: string;
   contactEmail: string;
-  socials: {
+  socials?: {
     platform: string;
     url: string;
   }[];
@@ -85,13 +85,13 @@ export interface NavigationItem {
 }
 
 export interface SiteNavigation {
-  items: NavigationItem[];
+  items?: NavigationItem[];
   logo?: string;
 }
 
 export interface SiteFooter {
   text: string;
-  links: NavigationItem[];
+  links?: NavigationItem[];
   copyright: string;
 }
 
@@ -153,7 +153,7 @@ export interface SectionARShowcase {
 export interface SectionServices {
   eyebrow?: string;
   title: string;
-  items: {
+  items?: {
     title: string;
     description: string;
     icon?: string;
@@ -163,7 +163,7 @@ export interface SectionServices {
 export interface SectionCollaboration {
   eyebrow?: string;
   title: string;
-  logos: string[];
+  logos?: string[];
 }
 
 export interface SectionContact {
@@ -184,10 +184,10 @@ export interface SectionAbout {
 export interface SectionPricing {
   eyebrow?: string;
   title: string;
-  plans: {
+  plans?: {
     name: string;
     price: string;
-    features: string[];
+    features?: string[];
     ctaLabel: string;
     featured?: boolean;
   }[];
